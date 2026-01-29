@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUMAR</title>
+
+<style>
+:root {
+  --bg-main: #001f33;      /* основной фон — темно-синий */
+  --bg-card: #0a2a43;      /* карточки — чуть светлее темно-синий */
+  --bg-menu: #001728;      /* меню — тёмно-синий */
+  --accent: #2f80ed;       /* кнопки — ярко-синие */
+  --text-main: #ffffff;    /* основной текст — белый */
+  --text-muted: #bcd3e6;   /* второстепенный текст — светло-голубой */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--bg-main);
+  color:var(--text-main);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+/* HEADER */
+.header {
+  height:56px;
+  display:none;
+  align-items:center;
+  padding:0 16px;
+  background:var(--bg-menu);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.menu-btn {
+  font-size:24px;
+  cursor:pointer;
+  color:var(--text-main);
+}
+
+/* MENU */
+.menu {
+  position:fixed;
+  top:0; left:-260px;
+  width:240px;
+  height:100%;
+  background:var(--bg-menu);
+  padding:72px 16px;
+  transition:.3s;
+  z-index:100;
+}
+
+.menu.active { left:0; }
+
+.menu div {
+  margin-bottom:18px;
+  cursor:pointer;
+  color:var(--text-muted);
+}
+
+.menu div:hover {
+  color:var(--text-main);
+}
+
+/* CONTENT */
+.screen {
+  max-width:420px;
+  margin:0 auto;
+  padding:20px;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+h2 { margin-top:0; }
+
+p {
+  color:var(--text-muted);
+  line-height:1.5;
+}
+
+/* CONTROLS */
+button {
+  width:100%;
+  padding:14px;
+  margin-bottom:12px;
+  border:none;
+  border-radius:12px;
+  font-size:15px;
+  cursor:pointer;
+  background:var(--accent);
+  color:#fff;
+}
+
+.secondary {
+  background:#0d3b66;
+  color:#fff;
+}
+
+select {
+  width:100%;
+  padding:12px;
+  margin-bottom:16px;
+  border-radius:10px;
+  border:none;
+  background:var(--bg-card);
+  color:#fff;
+}
+
+/* CARDS */
+.card {
+  background:var(--bg-card);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+iframe {
+  border-radius:12px;
+  width:100%;
+  pointer-events: none; /* видео недоступно */
+  opacity: 0.5;         /* полупрозрачное */
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div id="menu" class="menu">
+  <div onclick="openPage('home')">Главная</div>
+  <div onclick="openPage('profile')">Профиль</div>
+  <div onclick="openPage('notify')">Уведомления</div>
+</div>
+
+<!-- HEADER -->
+<div id="header" class="header">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<div class="screen">
+
+  <!-- LANG -->
+  <div id="lang" class="page active">
+    <h2>Выберите язык</h2>
+    <select>
+      <option>Русский</option>
+      <option>English</option>
+      <option>Қазақша</option>
+    </select>
+    <button onclick="goAuth()">Продолжить</button>
+    <button class="secondary" onclick="goAuth()">Пропустить</button>
+  </div>
+
+  <!-- AUTH -->
+  <div id="auth" class="page">
+    <h2>Добро пожаловать</h2>
+    <button>Войти через Email</button>
+    <button class="secondary">Продолжить с Google</button>
+    <button class="secondary">Продолжить с Facebook</button>
+    <button class="secondary" onclick="goHome()">Пропустить</button>
+  </div>
+
+  <!-- HOME -->
+  <div id="home" class="page">
+    <h2>Привет</h2>
+    <p><b>TUMAR</b> — умное управление уведомлениями и безопасностью.</p>
+
+    <div class="card">
+      <h3>Видео инструкция</h3>
+      <iframe height="180"
+src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+    allowfullscreen style="pointer-events: none; opacity: 0.5;"></iframe>
+    </div>
+
+    <div class="card">
+      <h3>Контроль уведомлений</h3>
+      <p>Разрешения, фильтрация и блокировки.</p>
+    </div>
+
+    <div class="card">
+      <h3>Безопасность</h3>
+      <p>Защита от спама и вредоносных сайтов.</p>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profile" class="page">
+    <h2>Профиль</h2>
+    <button>Войти</button>
+    <button class="secondary">Регистрация</button>
+  </div>
+
+  <!-- NOTIFY -->
+  <div id="notify" class="page">
+    <h2>Уведомления</h2>
+    <button>Проверить поддержку</button>
+    <button class="secondary">Запросить разрешение</button>
+    <button class="secondary">Заблокированные уведомления</button>
+  </div>
+
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goAuth() {
+  showPage('auth');
+}
+
+function goHome() {
+  showPage('home');
+  document.getElementById('header').style.display = 'flex';
+}
+
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('active');
+}
+
+function openPage(id) {
+  showPage(id);
+  toggleMenu();
+}
+</script>
+
+</body>
+</html>
+
